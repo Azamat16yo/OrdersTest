@@ -2,8 +2,14 @@
 
 namespace OrdersTest.Services
 {
+    /// <summary>
+    /// Представляет консольное приложение для работы с данными заказов.
+    /// </summary>
     internal class ConsoleApplication
     {
+        /// <summary>
+        /// Запускает приложение и отображает главное меню.
+        /// </summary>
         public void Run()
         {
             var filePath = RequestFilePath();

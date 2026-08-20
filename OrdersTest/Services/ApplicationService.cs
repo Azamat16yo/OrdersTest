@@ -2,6 +2,9 @@
 
 namespace OrdersTest.Services
 {
+    /// <summary>
+    /// Предоставляет бизнес-операции для работы с товарами, клиентами и заказами.
+    /// </summary>
     internal class ApplicationService
     {
         private readonly ExcelData _data;
@@ -13,6 +16,14 @@ namespace OrdersTest.Services
             _excelService = excelService;
         }
 
+        /// <summary>
+        /// Возвращает информацию о клиентах, заказавших указанный товар.
+        /// </summary>
+        /// <param name="productName">Наименование товара.</param>
+        /// <returns>
+        /// Список клиентов и информация о соответствующих заказах.
+        /// Если товар или его заказы не найдены, возвращается пустой список.
+        /// </returns>
         public List<ProductOrderInfo> FindProductOrders(string productName)
         {
             var product = _data.Products.FirstOrDefault(product => string.Equals(product.Name, productName, StringComparison.OrdinalIgnoreCase));
@@ -39,6 +50,15 @@ namespace OrdersTest.Services
             return result.ToList();
         }
 
+        /// <summary>
+        /// Изменяет контактное лицо клиента и сохраняет изменение в Excel-файле.
+        /// </summary>
+        /// <param name="organizationName">Наименование организации клиента.</param>
+        /// <param name="newContactPerson">Новое контактное лицо.</param>
+        /// <returns>
+        /// True, если клиент найден и контактное лицо успешно изменено;
+        /// иначе False.
+        /// </returns>
         public bool UpdateClientContact(string organizationName, string newContactPerson)
         {
             var client = _data.Clients.FirstOrDefault(client =>
@@ -62,6 +82,16 @@ namespace OrdersTest.Services
             return true;
         }
 
+        /// <summary>
+        /// Определяет клиентов с наибольшим количеством заказов
+        /// за указанные год и месяц.
+        /// </summary>
+        /// <param name="year">Год, за который выполняется поиск.</param>
+        /// <param name="month">Месяц, за который выполняется поиск.</param>
+        /// <returns>
+        /// Список клиентов с максимальным количеством заказов за указанный период.
+        /// Если за указанный период заказов нет, возвращается пустой список.
+        /// </returns>
         public List<GoldenClientInfo> FindGoldenClients(int year, int month)
         {
             var clientOrderCounts = _data.Orders

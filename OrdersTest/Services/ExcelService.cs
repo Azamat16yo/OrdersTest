@@ -9,6 +9,9 @@ using System.Threading.Tasks;
 
 namespace OrdersTest.Services
 {
+    /// <summary>
+    /// Предоставляет операции по чтению и изменению данных Excel-документа.
+    /// </summary>
     internal class ExcelService
     {
         private readonly string _filePath;
@@ -18,6 +21,12 @@ namespace OrdersTest.Services
             _filePath = filePath;
         }
 
+        /// <summary>
+        /// Загружает товары, клиентов и заказы из Excel-документа.
+        /// </summary>
+        /// <returns>
+        /// Данные Excel-документа, представленные в виде моделей приложения.
+        /// </returns>
         public ExcelData Load()
         {
             using var workbook = new XLWorkbook(_filePath);
@@ -98,6 +107,15 @@ namespace OrdersTest.Services
             };
         }
 
+        /// <summary>
+        /// Изменяет контактное лицо клиента непосредственно в Excel-документе.
+        /// </summary>
+        /// <param name="clientId">Идентификатор клиента.</param>
+        /// <param name="newContactPerson">Новое контактное лицо.</param>
+        /// <returns>
+        /// True, если клиент найден и данные успешно изменены;
+        /// иначе False.
+        /// </returns>
         public bool UpdateClientContact(int clientId, string newContactPerson)
         {
             using var workbook = new XLWorkbook(_filePath);
